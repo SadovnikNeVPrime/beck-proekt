@@ -27,10 +27,9 @@ type Message struct {
 	Content string `json:"content"`
 }
 
-// Структуры для API фронтенда
 type AnalyzeRequest struct {
 	Teks string `json:"teks"`
-	Fz   string `json:"fz"` // "152", "149", "187"
+	Fz   string `json:"fz"`
 }
 
 type AnalyzeResponse struct {
@@ -38,7 +37,6 @@ type AnalyzeResponse struct {
 }
 
 func main() {
-	// HTTP маршруты
 	http.Handle("/", http.FileServer(http.Dir("./static")))
 	http.HandleFunc("/analyze", analyzeHandler)
 
@@ -47,7 +45,6 @@ func main() {
 }
 
 func analyzeHandler(w http.ResponseWriter, r *http.Request) {
-	// CORS заголовки
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Methods", "POST, OPTIONS")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
@@ -83,7 +80,6 @@ func analyzeHandler(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(response)
 }
 
-// Получение OAuth токена
 func getAccessToken() (string, error) {
 	url := "https://ngw.devices.sberbank.ru:9443/api/v2/oauth"
 	method := "POST"
@@ -134,7 +130,6 @@ type ChatResponse struct {
 	} `json:"choices"`
 }
 
-// Универсальный запрос для всех ФЗ
 func makeChatRequest(accessToken, text, fz string) (string, error) {
 	url := "https://gigachat.devices.sberbank.ru/api/v1/chat/completions"
 	method := "POST"
@@ -198,8 +193,6 @@ func makeChatRequest(accessToken, text, fz string) (string, error) {
 	return chatResp.Choices[0].Message.Content, nil
 }
 
-// Промпты для разных ФЗ
-// Промпты для разных ФЗ (строго без markdown + светофор со смайликами)
 func getPromptForFz(fz, text string) string {
 	switch fz {
 	case "152":
