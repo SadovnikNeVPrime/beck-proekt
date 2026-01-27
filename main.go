@@ -40,8 +40,8 @@ func main() {
 	http.Handle("/", http.FileServer(http.Dir("./static")))
 	http.HandleFunc("/analyze", analyzeHandler)
 
-	fmt.Println("🚀 Сервер запущен: http://localhost:8080")
-	http.ListenAndServe(":8080", nil)
+	fmt.Println("🚀 Сервер запущен: http://localhost:8080/analyze")
+	http.ListenAndServe(":8080/analyze", nil)
 }
 
 func analyzeHandler(w http.ResponseWriter, r *http.Request) {
